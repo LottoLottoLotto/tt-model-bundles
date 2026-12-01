@@ -18,7 +18,7 @@ name: inkling2-mini-tt-p150
 # evidence/ are not fetched.
 weights:
   repo: Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150
-  revision: 8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c
+  revision: 0f13d2df454a2653b1be4fc452b008b8a74d2437
   allow_patterns:
     - "checkpoint/*"
     - "native/gptq/*"
@@ -72,8 +72,8 @@ serve:
   env:
     # Paths into the mounted HF cache (/hf = HF_HOME).  Pinning them also makes `tt-model serve` refuse to boot over
     # an incomplete cache (the runtime opens these directly).
-    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c/checkpoint
-    INK_VARIANT_ROOT: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c/native
+    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
+    INK_VARIANT_ROOT: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/native
     INK_TENSOR_CACHE: /tensor-cache      # tt-model mounts ~/.cache/tt-model/<name>/tensors here
     HF_HUB_OFFLINE: "1"                  # serve has put the pinned snapshot on the host already
     TRANSFORMERS_OFFLINE: "1"
@@ -89,11 +89,11 @@ serve:
     - --served-model-name
     - thinkingmachines/Inkling-2-Mini
     - --hf-config-path
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
     - --tokenizer
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
     - --generation-config
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/8f5a6b01a2622ade81ebf25881bbd5ecd9c3c21c/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
     - --tokenizer-mode
     - inkling2
     - --hf-overrides
