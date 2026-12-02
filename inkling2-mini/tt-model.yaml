@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # tt-model (v5.1 container) manifest: Inkling-2-Mini on one Tenstorrent P150.
-# Release: https://huggingface.co/Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150 (tag batch16-async-opt-20261201,
-# runtime image lottolabs/inkling2-mini-tt-p150:batch16-async-opt).  Build from this directory:
+# Release: https://huggingface.co/Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150 (tag gptq-head4-20261202,
+# runtime image lottolabs/inkling2-mini-tt-p150:gptq-head4).  Build from this directory:
 #   ../scripts/build_vllm_wheel.sh lottolabs/inkling2-mini-p150 wheels
 #   tt-model package --container tt-model.yaml --out build
 #   tt-model push build/inkling2-mini-tt-p150
@@ -18,7 +18,7 @@ name: inkling2-mini-tt-p150
 # evidence/ are not fetched.
 weights:
   repo: Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150
-  revision: 0f13d2df454a2653b1be4fc452b008b8a74d2437
+  revision: 48f6b72512e454a111e452e59fdf8bcbb4d6ca17
   allow_patterns:
     - "checkpoint/*"
     - "native/gptq/*"
@@ -72,8 +72,8 @@ serve:
   env:
     # Paths into the mounted HF cache (/hf = HF_HOME).  Pinning them also makes `tt-model serve` refuse to boot over
     # an incomplete cache (the runtime opens these directly).
-    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
-    INK_VARIANT_ROOT: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/native
+    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/48f6b72512e454a111e452e59fdf8bcbb4d6ca17/checkpoint
+    INK_VARIANT_ROOT: /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/48f6b72512e454a111e452e59fdf8bcbb4d6ca17/native
     INK_TENSOR_CACHE: /tensor-cache      # tt-model mounts ~/.cache/tt-model/<name>/tensors here
     HF_HUB_OFFLINE: "1"                  # serve has put the pinned snapshot on the host already
     TRANSFORMERS_OFFLINE: "1"
@@ -89,11 +89,11 @@ serve:
     - --served-model-name
     - thinkingmachines/Inkling-2-Mini
     - --hf-config-path
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/48f6b72512e454a111e452e59fdf8bcbb4d6ca17/checkpoint
     - --tokenizer
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/48f6b72512e454a111e452e59fdf8bcbb4d6ca17/checkpoint
     - --generation-config
-    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/0f13d2df454a2653b1be4fc452b008b8a74d2437/checkpoint
+    - /hf/hub/models--Lottolabs--Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150/snapshots/48f6b72512e454a111e452e59fdf8bcbb4d6ca17/checkpoint
     - --tokenizer-mode
     - inkling2
     - --hf-overrides
@@ -187,7 +187,7 @@ card:
     runtime with traced decode, batched decoding of up to 16 sequences, speculative decoding with the checkpoint's
     own drafter, and exact prefix caching.  The weights are the release
     [Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150](https://huggingface.co/Lottolabs/Inkling-2-Mini-TT-Mixed-BFP4-BFP8-P150)
-    (tag batch16-async-opt-20261201); the source is
+    (tag gptq-head4-20261202); the source is
     [LottoLottoLotto/tt-model-bundles](https://github.com/LottoLottoLotto/tt-model-bundles) (manifest),
     [tt-metal lottolabs/inkling2-mini-p150](https://github.com/LottoLottoLotto/tt-metal/tree/lottolabs/inkling2-mini-p150),
     [vllm lottolabs/inkling2-mini-p150](https://github.com/LottoLottoLotto/vllm/tree/lottolabs/inkling2-mini-p150) and
@@ -221,7 +221,7 @@ card:
     | release-256k (spec auto) | 128 | 256 | 16 | 2 | 1,920 | — | 19.7 | — |
     | native | 1,048,000 | 150 | 1 | 1 | 1,050,400 | 998 | 23.0 | — |
 
-    Measured end to end through the release image's OpenAI server (release batch16-async-opt-20261201; native row: the
+    Measured end to end through the release image's OpenAI server (release gptq-head4-20261202; native row: the
     previous release image, one 1,048,576-token session with three pass keys, as published in the release README) with
     streamed completions, greedy, ignore_eos; decode tok/s/u = aggregate / concurrency, mean of 2 waves.  This package
     runs the same runtime: a greedy request served by it returns the same token ids as the release image.
