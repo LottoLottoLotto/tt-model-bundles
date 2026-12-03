@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # tt-model (v5.1 container) manifest: Qwen3.6-35B-A3B on one Tenstorrent P150, single-sequence runtime.
-# Release: https://huggingface.co/Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150 (release x7-gptq-gdn4-lm4-20261202,
-# commit 5f9b1b9b, runtime image lottolabs/qwen36-35b-tt-p150:single-x6).  The release's batched mode runs a different
+# Release: https://huggingface.co/Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150 (release x6-revert-20261202,
+# commit 1654e54e, runtime image lottolabs/qwen36-35b-tt-p150:single-x6).  The release's batched mode runs a different
 # runtime tree (image batched-x6) and is packaged separately: ../qwen3.6-35b-a3b-batched/tt-model.yaml.
 # Build from this directory:
 #   ../scripts/build_vllm_wheel.sh lottolabs/qwen3.6-35b-a3b-p150 wheels
@@ -20,7 +20,7 @@ name: qwen3.6-35b-a3b-tt-p150
 # runtime/, evidence/ and tools/ are not fetched.
 weights:
   repo: Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150
-  revision: 5f9b1b9b9681fc97348974822b0e09a801912d38
+  revision: 1654e54e99edd3c84f3ad7e151859a32f2d57982
   allow_patterns:
     - "checkpoint/*"
 
@@ -74,8 +74,8 @@ serve:
   env:
     # Paths into the mounted HF cache (/hf = HF_HOME).  Pinning them also makes `tt-model serve` refuse to boot over
     # an incomplete cache (the runtime opens these directly).
-    HF_MODEL: /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint
-    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint
+    HF_MODEL: /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint
+    MODEL_WEIGHTS_DIR: /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint
     TT_CACHE_PATH: /tensor-cache         # converted-weight cache (tt-model mounts ~/.cache/tt-model/<name>/tensors here)
     HF_HUB_OFFLINE: "1"                  # serve has put the pinned snapshot on the host already
     TRANSFORMERS_OFFLINE: "1"
@@ -86,8 +86,6 @@ serve:
     QWEN36_GENERIC_BASELINE: "0"
     QWEN36_MTP_DRAFT_VOCAB: "98304"
     QWEN36_BFP4_WEIGHTS: "0"
-    QWEN36_BFP4_LM_HEAD: "1"
-    QWEN36_EVAL_PRECISION: "{\"layers\":{\"0\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"1\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"10\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"11\":{\"attention\":\"bfp8\"},\"12\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"13\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"14\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"15\":{\"attention\":\"bfp8\"},\"16\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"17\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"18\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"19\":{\"attention\":\"bfp8\"},\"2\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"20\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"21\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"22\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"23\":{\"attention\":\"bfp8\"},\"24\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"25\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"26\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"27\":{\"attention\":\"bfp8\"},\"28\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"29\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"3\":{\"attention\":\"bfp8\"},\"30\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"31\":{\"attention\":\"bfp8\"},\"32\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"33\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"34\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"35\":{\"attention\":\"bfp8\"},\"36\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"37\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"38\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"39\":{\"attention\":\"bfp8\"},\"4\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"5\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"6\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"7\":{\"attention\":\"bfp8\"},\"8\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"},\"9\":{\"gdn\":\"bfp4\",\"gdn_output\":\"bfp8\"}},\"lm_head\":\"bfp4\"}"
     QWEN36_SINGLE_1D_DECODE: "1"
     QWEN36_FUSED_QKV: "1"
     QWEN36_SHARDED_FINAL_NORM: "1"
@@ -107,11 +105,11 @@ serve:
     - --served-model-name
     - Qwen/Qwen3.6-35B-A3B
     - --hf-config-path
-    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint
+    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint
     - --tokenizer
-    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint
+    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint
     - --generation-config
-    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint
+    - /hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint
     - --seed
     - "9472"
     - --limit-mm-per-prompt
@@ -132,7 +130,7 @@ serve_profiles:
       QWEN36_MTP: "1"
     # The release passes the checkpoint folder as --model, which MTP reuses as its draft model; here --model is the
     # repo id (snapshot root, no config.json), so the draft model is named explicitly (the same folder).
-    args: [*common_args, [--speculative-config, '{"method":"mtp","num_speculative_tokens":1,"model":"/hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/5f9b1b9b9681fc97348974822b0e09a801912d38/checkpoint"}']]
+    args: [*common_args, [--speculative-config, '{"method":"mtp","num_speculative_tokens":1,"model":"/hf/hub/models--Lottolabs--Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150/snapshots/1654e54e99edd3c84f3ad7e151859a32f2d57982/checkpoint"}']]
   - name: single-no-mtp
     description: >-
       One sequence without speculation (launch.py --no-mtp), 262,144-token context, exact prefix caching; accepts
@@ -168,7 +166,7 @@ card:
     [Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150-batched-tt-model](https://huggingface.co/Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150-batched-tt-model)).
     The weights are the release
     [Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150](https://huggingface.co/Lottolabs/Qwen3.6-35B-A3B-TT-Mixed-BFP4-BFP8-P150)
-    (release x7-gptq-gdn4-lm4-20261202, commit 5f9b1b9b); the source is
+    (release x6-revert-20261202, commit 1654e54e); the source is
     [LottoLottoLotto/tt-model-bundles](https://github.com/LottoLottoLotto/tt-model-bundles) (manifest),
     [tt-metal lottolabs/qwen3.6-35b-a3b-p150](https://github.com/LottoLottoLotto/tt-metal/tree/lottolabs/qwen3.6-35b-a3b-p150),
     [vllm lottolabs/qwen3.6-35b-a3b-p150](https://github.com/LottoLottoLotto/vllm/tree/lottolabs/qwen3.6-35b-a3b-p150) and
