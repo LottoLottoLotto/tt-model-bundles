@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # tt-model (v5.1 container) manifest: Qwen3.8-27B on one Tenstorrent P150.
-# Release: https://huggingface.co/Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150 (s27v10-20261202, main commit
-# ae9ebc70).  Runtime tree: the release's 262K image lottolabs/qwen27b-tt-p150:ctx6-kv4-s27v10 (= its 8K / 128K image
+# Release: https://huggingface.co/Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150 (s27v11-20261202, main commit
+# 85474a73).  Runtime tree: the release's 262K image lottolabs/qwen27b-tt-p150:ctx6-kv4-s27v10 (= its 8K / 128K image
 # ctx5-s27v10 + the 4-bit V cache, 14 Python / JIT files used only with that cache).  Build from this directory:
 #   ../scripts/build_vllm_wheel.sh lottolabs/qwen3.8-27b-p150 wheels
 #   tt-model package --container tt-model.yaml --out build
@@ -24,7 +24,7 @@ name: qwen3.8-27b-tt-p150
 # runtime-image.tar.gz, runtime/ and evidence/ are not fetched.
 weights:
   repo: Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150
-  revision: ae9ebc7016c95767dfb5515e93ba2c6c10699e76
+  revision: 85474a73753cb26444625b5f808915836b8d3491
   allow_patterns:
     - "checkpoint/*"
     - "proofs-262k/*"
@@ -92,9 +92,9 @@ serve:
     # `tt-model serve` refuse to boot over an incomplete cache.
     ARCH_NAME: "blackhole"
     HF_HUB_OFFLINE: "1"
-    HF_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/checkpoint"
+    HF_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/checkpoint"
     MESH_DEVICE: "P150"
-    MODEL_WEIGHTS_DIR: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/checkpoint"
+    MODEL_WEIGHTS_DIR: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/checkpoint"
     QWEN36_BFP4_LM_HEAD: "1"
     QWEN36_BFP4_MLP_DOWN: "1"
     QWEN36_BFP4_WEIGHTS: "1"
@@ -118,7 +118,7 @@ serve:
     QWEN36_MLP_DOWN_OUTSTANDING: "1"
     QWEN36_MLP_DOWN_PACKED: "1"
     QWEN36_MLP_DOWN_REQUIRE_PACKED: "1"
-    QWEN36_NATIVE_PROOFS: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/proofs-262k"
+    QWEN36_NATIVE_PROOFS: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/proofs-262k"
     QWEN36_OPTIMIZED_27B: "1"
     QWEN36_PROJ_O_DUAL_NOC: "1"
     QWEN36_PROJ_O_ROTATING_COLS: "2"
@@ -129,7 +129,7 @@ serve:
     QWEN36_VISION_HIFI: "1"
     QWEN36_VISION_L1_LEAN: "1"
     QWEN36_VISION_PRECISION: "bfp8"
-    QWEN36_VISION_WEIGHTS: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/vision"
+    QWEN36_VISION_WEIGHTS: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/vision"
     QWEN_GDN_FP32_STATE: "0"
     QWEN_GDN_FRONTEND_FUSED: "1"
     QWEN_GDN_MEGA_CB_SLOTS: "2"
@@ -164,7 +164,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_KV_CACHE_DTYPE: "bfp8_v4r"
       QWEN36_MAX_TOKENS_ALL_USERS: "262144"
       QWEN36_MTP: "0"
@@ -177,7 +177,7 @@ serve_profiles:
       - ["--max-num-batched-tokens", "262144"]
       - "--enable-prefix-caching"
       - "--no-enable-chunked-prefill"
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 262k-mtp
     description: >-
       One user, 262,144 tokens, 4-bit V cache, MTP-3 speculation instead of DFlash2 (launch.py --max-model-len 262144 --spec mtp).
@@ -283,7 +283,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_KV_CACHE_DTYPE: "bfp8"
       QWEN36_MAX_TOKENS_ALL_USERS: "131072"
       QWEN36_MTP: "0"
@@ -296,7 +296,7 @@ serve_profiles:
       - ["--max-num-batched-tokens", "131072"]
       - "--enable-prefix-caching"
       - "--no-enable-chunked-prefill"
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 128k-mtp
     description: >-
       One user, 131,072 tokens, BFP8 KV, MTP-1 speculation (launch.py --max-model-len 131072 --spec mtp).
@@ -345,7 +345,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_KV_CACHE_DTYPE: "bfp8"
       QWEN36_MAX_TOKENS_ALL_USERS: "131072"
       QWEN36_MTP: "0"
@@ -357,7 +357,7 @@ serve_profiles:
       - *common_args
       - ["--max-num-batched-tokens", "131072"]
       - "--enable-prefix-caching"
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 128k-users8
     description: >-
       Up to 8 users sharing a 131,072-token BFP8 KV pool, non-speculative (launch.py --max-model-len 131072 --users 8).
@@ -405,7 +405,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_MAX_TOKENS_ALL_USERS: "8192"
       QWEN36_MTP: "0"
       QWEN36_MTP_DEPTH: "1"
@@ -417,7 +417,7 @@ serve_profiles:
       - "--enable-prefix-caching"
       - ["--mm-processor-kwargs", "{\"max_pixels\": 8388608, \"size\": {\"shortest_edge\": 65536, \"longest_edge\": 8388608}}"]
       - "--no-enable-chunked-prefill"
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 8k-mtp
     description: >-
       One user, 8,192 tokens, MTP-1 speculation instead of DFlash2 (launch.py --spec mtp).
@@ -464,7 +464,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_MAX_TOKENS_ALL_USERS: "8192"
       QWEN36_MTP: "0"
       QWEN36_MTP_DEPTH: "1"
@@ -476,7 +476,7 @@ serve_profiles:
       - "--no-enable-prefix-caching"
       - ["--mm-processor-kwargs", "{\"max_pixels\": 8388608, \"size\": {\"shortest_edge\": 65536, \"longest_edge\": 8388608}}"]
       - "--no-enable-chunked-prefill"
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 8k-users4
     description: >-
       Up to 4 concurrent users, 8,192 tokens each, BF16 KV (32,768-token pool), DFlash2 shared verify rounds for greedy and device-sampled requests (launch.py --users 4).
@@ -486,7 +486,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_MAX_TOKENS_ALL_USERS: "32768"
       QWEN36_MTP: "0"
       QWEN36_MTP_DEPTH: "1"
@@ -497,7 +497,7 @@ serve_profiles:
       - ["--max-num-batched-tokens", "16384"]
       - "--enable-prefix-caching"
       - ["--mm-processor-kwargs", "{\"max_pixels\": 8388608, \"size\": {\"shortest_edge\": 65536, \"longest_edge\": 8388608}}"]
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 8k-users8
     description: >-
       Up to 8 concurrent users, 8,192 tokens each, BFP8 KV (65,536-token pool), DFlash2 shared verify rounds (launch.py --users 8).
@@ -507,7 +507,7 @@ serve_profiles:
     env:
       QWEN36_DFLASH: "1"
       QWEN36_DFLASH_BLOCK_SIZE: "8"
-      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft"
+      QWEN36_DFLASH_MODEL: "/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft"
       QWEN36_KV_CACHE_DTYPE: "bfp8"
       QWEN36_MAX_TOKENS_ALL_USERS: "65536"
       QWEN36_MTP: "0"
@@ -519,7 +519,7 @@ serve_profiles:
       - ["--max-num-batched-tokens", "16384"]
       - "--enable-prefix-caching"
       - ["--mm-processor-kwargs", "{\"max_pixels\": 8388608, \"size\": {\"shortest_edge\": 65536, \"longest_edge\": 8388608}}"]
-      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/ae9ebc7016c95767dfb5515e93ba2c6c10699e76/dflash-draft\", \"num_speculative_tokens\": 7}"]
+      - ["--speculative-config", "{\"method\": \"dflash\", \"model\": \"/hf/hub/models--Lottolabs--Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150/snapshots/85474a73753cb26444625b5f808915836b8d3491/dflash-draft\", \"num_speculative_tokens\": 7}"]
   - name: 8k-users16
     description: >-
       Up to 16 concurrent users, 8,192 tokens each, BFP8 KV (131,072-token pool), non-speculative (launch.py --users 16).
@@ -544,7 +544,7 @@ default_profile: 262k
 verify:
   - "import ttnn; assert hasattr(ttnn.transformer, 'verify_two_gated_delta_rule') and hasattr(ttnn.transformer, 'chunk_gated_delta_rule'), 'ttnn was not built from the release tree (GDN ops missing)'"
   - "import json, native_checkpoint as n; from pathlib import Path; r = json.load(open('/opt/tt-metal/qwen-runtime-relocation.json')); s = json.load(open('/opt/tt-metal/qwen-runtime-support.json')); bad = [k for k, v in s.items() if n.relocated_digest(k, v, r) is not None and n.digest(n.relocated_path(k, r, Path('/opt/tt-metal'))) != n.relocated_digest(k, v, r)]; assert not bad, bad; print(len(s), 'runtime sources match the release digests')"
-  - "import json; r = json.load(open('/opt/tt-metal/models/demos/blackhole/qwen38_27b_bundle/vllm-model-redirect.json')); assert r['Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150'].endswith('ae9ebc7016c95767dfb5515e93ba2c6c10699e76/checkpoint')"
+  - "import json; r = json.load(open('/opt/tt-metal/models/demos/blackhole/qwen38_27b_bundle/vllm-model-redirect.json')); assert r['Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150'].endswith('85474a73753cb26444625b5f808915836b8d3491/checkpoint')"
   - "import vllm_tt_plugin.prefix_resume, vllm.config.speculative as s, inspect; assert 'dflash' in inspect.getsource(s)"
   - "import torchvision, cv2; assert torchvision.__version__.split('+')[0] == '0.26.0', torchvision.__version__"
   - "from models.demos.blackhole.qwen36.tt import qwen36_vllm, model; import models.demos.blackhole.qwen36.tt.vision"
@@ -563,7 +563,7 @@ card:
     DFlash2 block-8 speculative decoding with the bundled drafter (or MTP), on-device exact sampling, exact prefix
     caching, up to 16 users per decode step and a BFP8 vision tower.  The weights are the release
     [Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150](https://huggingface.co/Lottolabs/Qwen3.8-27B-TT-Mixed-BFP4-BFP8-P150)
-    (s27v10-20261202, commit ae9ebc70); the source is
+    (s27v11-20261202, commit 85474a73); the source is
     [LottoLottoLotto/tt-model-bundles](https://github.com/LottoLottoLotto/tt-model-bundles) (manifest),
     [tt-metal lottolabs/qwen3.8-27b-p150](https://github.com/LottoLottoLotto/tt-metal/tree/lottolabs/qwen3.8-27b-p150),
     [vllm lottolabs/qwen3.8-27b-p150](https://github.com/LottoLottoLotto/vllm/tree/lottolabs/qwen3.8-27b-p150) and
