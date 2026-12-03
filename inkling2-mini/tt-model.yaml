@@ -133,7 +133,7 @@ serve_profiles:
     args: [*common_args, [--max-num-batched-tokens, "2048"], --enable-prefix-caching, --enable-chunked-prefill]
   - name: release-256k
     description: >-
-      The release launcher's default: 16 users, 262,144-token context, K BFP8 / V BFP4 KV, 262,144-token pool,
+      The release launcher's default: 16 users, 262,144-token context, K BFP8 / V BFP8 KV, 262,144-token pool,
       spec auto, prefix caching (the configuration the release's speed tables were measured on).
     max_model_len: 262144
     max_num_seqs: 16
@@ -211,8 +211,8 @@ card:
 
     | eval | this package (fast / release-256k weights) | `quality` profile | BF16 noise floor | prompts |
     | --- | --- | --- | --- | --- |
-    | KL, all domains | 0.0112 | 0.0030 | 0.00162 | 18 |
-    | Top-1 token agreement | 96.6% | 98.1% | 98.7% | 18 |
+    | KL, all domains | 0.0108 | 0.0030 | 0.00162 | 18 |
+    | Top-1 token agreement | 96.5% | 98.1% | 98.7% | 18 |
 
     | profile | ISL | OSL | concurrency | N | TTFT (ms) | prefill tok/s/u | decode tok/s/u | E2EL (s) |
     | --- | --- | --- | --- | --- | --- | --- | --- | --- |
