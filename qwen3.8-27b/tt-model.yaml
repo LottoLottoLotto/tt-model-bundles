@@ -157,7 +157,7 @@ serve:
 serve_profiles:
   - name: 262k
     description: >-
-      The native context (the release's launch.py --max-model-len 262144): one user, 262,144 tokens, KV cache with BFP8 K and Hadamard-rotated 4-bit (BFP4) V, DFlash2 block-8 speculative decoding with the bundled drafter, images and videos, exact prefix caching.
+      The native context (the release's launch.py --max-model-len 262144): one user, 262,144 tokens, KV cache with BFP8 K and Hadamard-rotated 4-bit (BFP4) V (required to fit 262K + DFlash2 + vision on 32 GB; costs +11.3% Chat KL / +8.0% All KL vs BFP8 KV even on short prompts — use --profile 128k for unrotated BFP8 KV if you do not need >128K), DFlash2 block-8 speculative decoding with the bundled drafter, images and videos, exact prefix caching.
     max_model_len: 262144
     max_num_seqs: 1
     additional_config: {tt: {trace_region_size: 0}}
